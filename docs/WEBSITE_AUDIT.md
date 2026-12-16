@@ -4,7 +4,7 @@ Subject: https://stigix.net/ (WooCommerce), read through its public pages. Nothi
 
 | Found | What the rebuild does |
 |--|--|
-| 107 products in 7 categories and 20 sub-categories, no prices, enquiry only | All kept, same slugs. Buying stays a quote request |
+| 107 products in 7 categories and 22 sub-categories, no prices, enquiry only | All kept, same slugs. Buying stays a quote request |
 | Addresses `/product/…`, `/product-category/…` | Kept exactly, with redirects for old page addresses |
 | Product images are flat drawings on white | Cut out, cleaned and reused; also the source of the 3D models |
 | Names such as "Win Jacket" | Shown as "Wind Jacket", addresses unchanged |
