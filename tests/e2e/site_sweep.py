@@ -1,7 +1,7 @@
 # Every page at every required width: overflow, broken images, console errors, headings, dead links, clipped headlines
+import sys;from pathlib import Path;sys.path.insert(0,str(Path(__file__).resolve().parent.parent));from settings import BASE as B,OUT,ROOT
 from playwright.sync_api import sync_playwright
 import json,re,collections
-B='http://localhost:3100'
 with sync_playwright() as p:
     b=p.chromium.launch();r=b.new_context().request
     urls=[u.replace('https://stigix.net','') for u in re.findall(r'<loc>(.*?)</loc>',r.get(B+'/sitemap.xml').text())]+['/cart/','/checkout/','/wishlist/','/my-account/','/search/?q=polo','/nope/']

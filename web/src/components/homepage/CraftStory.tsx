@@ -1,6 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { Btn } from "@/components/ui/Button";
+import { ClothLens } from "@/components/animations/ClothLens";
 import { Pic } from "@/components/ui/Picture";
 import { gsap, useGSAP } from "@/motion/gsap/setup";
 import { MQ } from "@/motion/presets/media";
@@ -33,6 +34,7 @@ export function Craft() {
     <section ref={root} className="cf" aria-label="Fabric and construction">
       <div className="cf-stage">
         <div className="cf-imgs">{layers.map((l) => <div key={l.id} className="cf-img"><div><Pic id={l.id} /></div></div>)}</div>
+        <ClothLens />
         <div className="cf-panel"><div className="cf-txs">{layers.map((l) => <div key={l.id} className="cf-tx"><h2>{l.h}</h2><p>{l.p}</p></div>)}</div><Btn href="/fabric-colors/" kind="line">Fabrics and colors</Btn></div>
       </div>
     </section>

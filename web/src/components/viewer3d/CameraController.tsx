@@ -52,7 +52,7 @@ export function CameraController({ ref, model, garment, size, wheel, spinning, c
   const ready = useRef(false);
   useEffect(() => {
     const c = ctl.current; if (!c) return;
-    if (ready.current) { if (!spot.current) view(model.defaultView, false); return; }
+    if (ready.current) { if (!spot.current) view(model.defaultView); return; }
     ready.current = true;
     if (!calm) { c.rotateTo(rad(-70), rad(70), false); c.dollyTo(fit * 1.35, false); }
     c.setBoundary(new Box3(new Vector3(-w / 2, -h / 2, -d / 2), new Vector3(w / 2, h / 2, d / 2)));

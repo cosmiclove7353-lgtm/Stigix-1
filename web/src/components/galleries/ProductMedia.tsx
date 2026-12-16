@@ -20,7 +20,7 @@ export function ProductMedia({ p }: { p: Product }) {
     <div className="pm">
       <div className="pm-t" role="tablist" aria-label="Product views" onKeyDown={key}>{TABS.map(([id, label]) => <button key={id} id={`pm-${id}`} type="button" role="tab" aria-selected={tab === id} aria-controls="pm-panel" tabIndex={tab === id ? 0 : -1} onClick={() => setTab(id)}>{id === "view" && <Icon n="cube" />}{label}</button>)}</div>
       <div id="pm-panel" role="tabpanel" aria-labelledby={`pm-${tab}`}>
-        {tab === "images" ? <Gallery p={p} /> : <><Product360Viewer p={p} mode={tab} /><p className="pm-n">Demonstration model made from the product drawing. Shape, fabric and fit are illustrative.</p></>}
+        {tab === "images" ? <Gallery p={p} /> : <><Product360Viewer p={p} mode={tab} onInspect={() => setTab("fabric")} /><p className="pm-n">Demonstration model made from the product drawing. Shape, fabric and fit are illustrative.</p></>}
       </div>
     </div>
   );

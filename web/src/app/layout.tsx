@@ -6,6 +6,7 @@ import { Overlays } from "@/components/layout/Overlays";
 import { Header } from "@/components/navigation/Header";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { site } from "@/config/site";
+import { PointerEffects } from "@/motion/interactions/PointerEffects";
 import { SmoothScroll } from "@/providers/SmoothScrollProvider";
 import "./globals.css";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <Overlays />
         <SmoothScroll />
+        <PointerEffects />
         <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, logo: `${site.url}/images/brand/stigix-logo.svg`, email: site.email, telephone: "+1-905-204-6114" }} />
       </body>
     </html>

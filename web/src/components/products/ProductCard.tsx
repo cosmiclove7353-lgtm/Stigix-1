@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { WishButton } from "@/components/commerce/WishButton";
 import { Icon } from "@/components/ui/Icon";
-import { img, productHref, sportLabel } from "@/lib/catalog";
+import { has3d, img, productHref, sportLabel } from "@/lib/catalog";
+import { COLOURS } from "@/constants/garments";
 import { openOverlay } from "@/stores/overlay";
 import type { Product } from "@/types/catalog";
 
@@ -17,10 +18,11 @@ export function ProductCard({ p, morph, sizes = "(max-width:700px) 50vw, 25vw", 
         {morph ? <ViewTransition name={`p-${p.slug}`} share="morph" default="none">{front}</ViewTransition> : front}
         {p.back && <span className="card-b" aria-hidden="true"><Image src={img.back(p)} alt="" width={960} height={1200} sizes={sizes} loading="lazy" /></span>}
         <WishButton slug={p.slug} name={p.name} />
+        {has3d(p) && <button type="button" className="card-3d" aria-label={`View ${p.name} in 3D`} onClick={() => openOverlay({ quick: p.slug, spin: true })}><Icon n="cube" /><span aria-hidden="true">3D</span></button>}
         <button type="button" className="quick" onClick={() => openOverlay({ quick: p.slug })}><Icon n="eye" /><span>Quick view</span></button>
       </div>
       <h3><Link href={productHref(p)}>{p.name}</Link></h3>
-      <p>{sportLabel(p)}</p>
+      <p>{sportLabel(p)}{p.colours.length > 0 && <span className="chips" role="img" aria-label={`Shown in ${p.colours.join(", ")}`}>{p.colours.slice(0, 4).map((c) => <i key={c} style={{ background: COLOURS.find((x) => x.name === c)?.hex ?? c.toLowerCase() }} />)}</span>}</p>
     </article>
   );
 }
