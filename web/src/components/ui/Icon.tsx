@@ -9,6 +9,9 @@ const P: Record<string, ReactNode> = {
   arrow: <path d="M4 12h16m-6-6 6 6-6 6" />, left: <path d="M20 12H4m6-6-6 6 6 6" />, plus: <path d="M12 5v14M5 12h14" />, minus: <path d="M5 12h14" />,
   eye: <><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z" /><circle cx="12" cy="12" r="2.800" /></>,
   chevron: <path d="m6 9 6 6 6-6" />, check: <path d="m5 12.500 4.500 4.500L19 7.500" />, filter: <path d="M3 7h18M6 12h12M10 17h4" />,
+  cube: <path d="M12 3 4 7.500v9L12 21l8-4.500v-9L12 3Zm0 9v9m0-9 8-4.500M12 12 4 7.500" />, play: <path d="M7 5v14l12-7L7 5Z" />, pause: <path d="M8 5v14M16 5v14" />,
+  orbit: <><path d="M20.500 12c0 1.900-3.800 3.500-8.500 3.500S3.500 13.900 3.500 12 7.300 8.500 12 8.500c2 0 3.800.3 5.300.8" /><path d="m15 6.500 2.700 2.900-3.300 2.200" /></>, reset: <path d="M4.500 5v5h5M5 10a7.500 7.500 0 1 1-.3 4.500" />,
+  expand: <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />, shrink: <path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" />,
 };
 export const Icon = ({ n, className = "" }: { n: keyof typeof P; className?: string }) => (
   <svg viewBox="0 0 24 24" className={`icon ${className}`} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" aria-hidden="true">{P[n]}</svg>

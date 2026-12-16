@@ -4,6 +4,7 @@
 @import "../styles/home.css";
 @import "../styles/shop.css";
 @import "../styles/pages.css";
+@import "../styles/viewer.css";
 
 @theme {
   --color-paper: #ffffff;

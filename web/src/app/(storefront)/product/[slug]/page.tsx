@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Gallery } from "@/components/galleries/ProductGallery";
+import { ProductMedia } from "@/components/galleries/ProductMedia";
 import { BuyBox } from "@/components/products/BuyBox";
 import { ProductCard } from "@/components/products/ProductCard";
 import { Recent } from "@/components/products/RecentlyViewed";
@@ -32,7 +32,7 @@ export default async function Page({ params }: Props) {
     <>
       <div className="wrap pd-c"><Crumbs items={crumbs} /></div>
       <div className="wrap pd">
-        <Gallery p={p} />
+        <ProductMedia p={p} />
         <div className="pd-i"><div className="pd-s">
           <p className="pd-k">{sportLabel(p)}</p><h1>{p.name}</h1>
           <BuyBox p={p} full />

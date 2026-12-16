@@ -40,3 +40,5 @@ export function search(q: string) {
     return terms.every((t) => hay.includes(` ${t}`) || hay.includes(` ${t.replace(/s$/, "")}`));
   });
 }
+/** Caps and socks have no 3D model yet. */
+export const has3d = (p: Pick<Product, "type">) => p.type !== "Cap" && p.type !== "Socks";
