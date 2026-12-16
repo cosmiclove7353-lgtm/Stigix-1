@@ -1,6 +1,7 @@
 """Artwork atlases, fabric normal maps and the viewer's product map, from the STIGIX product drawings.
 
-usage: build_textures.py CUTOUTS GEOMETRY WEB    (CUTOUTS holds {key}--{n}.png, one transparent file per drawing)
+usage: build_textures.py CUTOUTS GEOMETRY WEB
+CUTOUTS may hold larger originals as {key}--{n}.png (transparent, n from 0). Without them the site's own product images are used.
 """
 import json, sys
 from pathlib import Path
@@ -10,6 +11,10 @@ from patterns import BOTTOMS, TOPS
 CUT, GEO, WEB = map(Path, sys.argv[1:4])
 ART, FAB = WEB / "public/textures/garments", WEB / "public/textures/fabrics"
 for p in (ART, FAB): p.mkdir(parents=True, exist_ok=True)
+
+
+def drawing(key, i):
+    big = CUT / f"{key}--{i}.png"; return big if big.exists() else WEB / f"public/images/products/{key}-{i + 1}.webp"
 
 
 def shape_for(key):
@@ -42,7 +47,7 @@ def products():
     info = json.loads((GEO / "shapes.json").read_text()); shapes = {**TOPS, **BOTTOMS}; result, total = {}, 0
     for p in json.loads((WEB / "src/data/products.json").read_text()):
         key = p["key"]; top, bottom, cloth = shape_for(key); views = [v.lower() for v in p["views"]]; parts = []
-        load = lambda i: cv2.imread(str(CUT / f"{key}--{i}.png"), cv2.IMREAD_UNCHANGED)
+        load = lambda i: cv2.imread(str(drawing(key, i)), cv2.IMREAD_UNCHANGED)
         def add(role, shape, f, b):
             nonlocal total
             fi, bi = load(f), load(b) if b is not None else None
@@ -50,7 +55,7 @@ def products():
                 bi = fi.copy(); px = fi[:, :, :3][fi[:, :, 3] > 250]; q, n = np.unique(px // 8, axis=0, return_counts=True); bi[:, :, :3] = np.median(px[(px // 8 == q[n.argmax()]).all(1)], axis=0)
             tall = shape in ("pant", "baseball-pant"); w, h = (512, 1024) if tall else ((1024, 1024) if role == "top" else (640, 640))
             total += atlas(fi, bi, w, h, ART / f"{key}-{role}.webp"); parts.append(dict(role=role, shape=shape, back=b is not None, size=info[shape]["size"]))
-        if top and (CUT / f"{key}--0.png").exists(): add("top", top, 0, 1 if "back" in views else None)
+        if top and drawing(key, 0).exists(): add("top", top, 0, 1 if "back" in views else None)
         low = [i for i, v in enumerate(views) if v.startswith(("short", "pant", "skirt", "fitted"))] if top else list(range(len(views)))
         if bottom and low:
             f = next((i for i in low if "front" in views[i]), low[0]); b = next((i for i in low if "back" in views[i]), None); add("bottom", bottom, f, b)

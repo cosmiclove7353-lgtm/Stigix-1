@@ -29,4 +29,4 @@
 }
 .lens { position: absolute; z-index: 3; left: 0; top: 0; width: 210px; height: 210px; clip-path: polygon(calc(210px * var(--tan)) 0, 100% 0, calc(100% - 210px * var(--tan)) 100%, 0 100%); opacity: 0; transition: opacity 0.25s; pointer-events: none; background-color: #fff; background-repeat: no-repeat; } .lens.on { opacity: 1; } @media (hover: none) { .lens { display: none; } }
 /* Very large screens: same layout, larger type and measure */
-@media (min-width: 2400px) { html { font-size: 20px; } .wrap { max-width: 2240px; } .pf-grid { max-width: 2400px; } } @media (min-width: 3400px) { html { font-size: 25px; } .wrap { max-width: 3000px; } .pf-grid { max-width: 3200px; } }
+@media (min-width: 2400px) { html { font-size: 20px; } .wrap { max-width: 2240px; } .phero-t { padding-left: max(var(--pad), calc((100vw - 2240px) / 2 + var(--pad))); } .pf-grid { max-width: 2400px; } } @media (min-width: 3400px) { html { font-size: 25px; } .wrap { max-width: 3000px; } .phero-t { padding-left: max(var(--pad), calc((100vw - 3000px) / 2 + var(--pad))); } .pf-grid { max-width: 3200px; } }

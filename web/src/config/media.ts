@@ -1,5 +1,5 @@
 /**
- * Central image configuration. To replace a temporary image, put the new file in public/assets
+ * Central image configuration. To replace a temporary image, put the new file in public/images
  * and change `src`, `w` and `h` here (or keep the same filename). No component edits are needed.
  */
 export type Media = { src: string; w: number; h: number; alt: string; focus?: string; status: "placeholder" | "final" };
