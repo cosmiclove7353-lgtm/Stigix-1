@@ -1,0 +1,40 @@
+/**
+ * Central image configuration. To replace a temporary image, put the new file in public/assets
+ * and change `src`, `w` and `h` here (or keep the same filename). No component edits are needed.
+ */
+export type Media = { src: string; w: number; h: number; alt: string; focus?: string; status: "placeholder" | "final" };
+
+export const media = {
+  "hero.track": { src: "/assets/hero/hero-track.webp", w: 2156, h: 1114, alt: "Sprinter accelerating across a wet red running track", status: "placeholder" },
+  "hero.athlete": { src: "/assets/hero/hero-athlete.webp", w: 2156, h: 1114, alt: "Sprinter in full stride", status: "placeholder" },
+  "sport.cricket": { src: "/assets/sports/cricket.webp", w: 1172, h: 780, alt: "Batter in whites driving a red ball", focus: "30% 60%", status: "placeholder" },
+  "sport.soccer": { src: "/assets/sports/soccer.webp", w: 631, h: 640, alt: "Soccer player controlling a ball out of the air", focus: "58% 50%", status: "placeholder" },
+  "sport.baseball": { src: "/assets/sports/baseball.webp", w: 1023, h: 785, alt: "Batter in a red jersey and white pants finishing a swing", focus: "40% 60%", status: "placeholder" },
+  "sport.basketball": { src: "/assets/sports/basketball.webp", w: 451, h: 780, alt: "Player rising to dunk under a blue sky", status: "placeholder" },
+  "sport.field-hockey": { src: "/assets/sports/field-hockey.webp", w: 1172, h: 780, alt: "Field hockey player moving the ball across turf", focus: "48% 60%", status: "placeholder" },
+  "sport.track-field": { src: "/assets/sports/track-field.webp", w: 1536, h: 784, alt: "Sprinter seen from above, driving out of the start", focus: "60% 40%", status: "placeholder" },
+  "sport.performance": { src: "/assets/sports/performance.webp", w: 519, h: 780, alt: "Runner alone on the bend of an outdoor track", status: "placeholder" },
+  "campaign.cricket-impact": { src: "/assets/campaigns/cricket-impact.webp", w: 1523, h: 785, alt: "Cricket ball striking a bat in a burst of dust", status: "placeholder" },
+  "campaign.baseball-swing": { src: "/assets/campaigns/baseball-swing.webp", w: 1523, h: 785, alt: "Batter in red alone at the plate of an empty ballpark", focus: "62% 60%", status: "placeholder" },
+  "campaign.lanes": { src: "/assets/campaigns/lanes.webp", w: 1536, h: 784, alt: "Numbered lanes on a red running track", status: "placeholder" },
+  "campaign.ground": { src: "/assets/campaigns/ground.webp", w: 1536, h: 784, alt: "Evening light across a mown sports field", status: "placeholder" },
+  "campaign.cricket-field": { src: "/assets/campaigns/cricket-field.webp", w: 1523, h: 785, alt: "Cricketer crossing a wide open field", focus: "72% 60%", status: "placeholder" },
+  "campaign.spikes": { src: "/assets/campaigns/spikes.webp", w: 1523, h: 785, alt: "Sprinter on a red track, seen from behind", status: "placeholder" },
+  "look.court": { src: "/assets/lookbook/court.webp", w: 578, h: 780, alt: "Player dribbling two basketballs on an outdoor court", status: "placeholder" },
+  "look.dunk": { src: "/assets/lookbook/dunk.webp", w: 451, h: 780, alt: "Player at full stretch beneath the hoop", status: "placeholder" },
+  "look.hockey-strike": { src: "/assets/lookbook/hockey-strike.webp", w: 631, h: 560, alt: "Field hockey player bending into a strike", status: "placeholder" },
+  "look.straight-drive": { src: "/assets/lookbook/straight-drive.webp", w: 1172, h: 780, alt: "Batter in whites playing a straight drive", status: "placeholder" },
+  "look.track-turn": { src: "/assets/lookbook/track-turn.webp", w: 519, h: 780, alt: "Runner leaning into the bend", status: "placeholder" },
+  "look.first-touch": { src: "/assets/lookbook/first-touch.webp", w: 850, h: 785, alt: "Soccer player watching the ball onto his chest", status: "placeholder" },
+  "look.evening-net": { src: "/assets/lookbook/evening-net.webp", w: 518, h: 670, alt: "Batter swinging through the line in a park game", status: "placeholder" },
+  "look.night-court": { src: "/assets/lookbook/night-court.webp", w: 1527, h: 789, alt: "Basketball player crossing a court at dusk", focus: "60% 50%", status: "placeholder" },
+  "fabric.seam": { src: "/assets/fabrics/seam.webp", w: 1532, h: 780, alt: "Blue edging being sewn under a machine foot", status: "placeholder" },
+  "fabric.machine": { src: "/assets/fabrics/machine.webp", w: 1536, h: 784, alt: "Hand guiding cloth through a sewing machine", status: "placeholder" },
+  "fabric.needle": { src: "/assets/fabrics/needle.webp", w: 1536, h: 784, alt: "Sewing machine needle against a pale background", status: "placeholder" },
+  "fabric.weave-white": { src: "/assets/fabrics/weave-white.webp", w: 1536, h: 784, alt: "White woven cloth, close up", status: "placeholder" },
+  "fabric.weave-red": { src: "/assets/fabrics/weave-red.webp", w: 1536, h: 784, alt: "Deep red woven cloth, close up", status: "placeholder" },
+  "fabric.sublimated": { src: "/assets/fabrics/sublimated.webp", w: 2000, h: 1030, alt: "Three STIGIX sublimated shirts with graphics running across the whole garment", focus: "60% 50%", status: "final" },
+} satisfies Record<string, Media>;
+
+export type MediaId = keyof typeof media;
+export const getMedia = (id: string): Media => (media as Record<string, Media>)[id];

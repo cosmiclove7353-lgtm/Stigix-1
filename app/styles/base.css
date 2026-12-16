@@ -1,0 +1,51 @@
+/* Tokens. --lean is the angle of the STIGIX wordmark and drives every wipe, button and bar. */
+:root { --lean: 9deg; --tan: 0.158; --pad: clamp(1.15rem, 4vw, 4.5rem); --hd: 76px; --sec: clamp(5.5rem, 12vw, 11.5rem); color-scheme: light; }
+html { background: #fff; scroll-padding-top: calc(var(--hd) + 1rem); -webkit-text-size-adjust: 100%; }
+html.locked { overflow: hidden; scrollbar-gutter: stable; }
+html.lenis { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: var(--color-ink); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+main { min-height: 70vh; }
+.wrap { width: 100%; max-width: 1760px; margin-inline: auto; padding-inline: var(--pad); }
+h1, h2, h3 { font-stretch: 118%; font-weight: 580; line-height: 1.04; letter-spacing: -0.028em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 6rem); }
+h2 { font-size: clamp(2rem, 4.2vw, 4.4rem); }
+h3 { font-size: 1.05rem; line-height: 1.25; letter-spacing: -0.01em; font-stretch: 108%; }
+p { text-wrap: pretty; } a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; } button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 100; background: #fff; padding: 0.8rem 1.2rem; } .skip:focus { top: 1rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hp { position: absolute; left: -9999px; }
+.icon { width: 1.4rem; height: 1.4rem; flex: none; }
+.ln { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; } .ln > span { display: block; transform-origin: 0 100%; }
+.drift { position: absolute; inset: 0; overflow: hidden; } .drift > div { position: absolute; }
+.note { font-size: 0.9rem; color: var(--color-soft); } .err { color: var(--color-crimson); font-size: 0.95rem; font-weight: 550; }
+.lead { font-size: 1.3rem; }
+.dots li { position: relative; padding-left: 1.4rem; margin-block: 0.55rem; } .dots li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 3px; height: 0.72em; background: var(--color-crimson); transform: skewX(calc(var(--lean) * -1)); }
+.link, .acc a, .sum dd a, .sum p a, .cta p a, .util p a, .sent a { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; transition: color 0.2s; }
+.link:hover, .acc a:hover, .util p a:hover { color: var(--color-crimson); }
+.link { padding-block: 0.5rem; }
+
+/* Button: text rolls, the leaning plate stays. */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 3.35rem; padding: 0 2.1rem; font-weight: 600; font-stretch: 108%; white-space: nowrap; color: #fff; isolation: isolate; --plate: var(--color-crimson); }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(calc(var(--lean) * -1)); background: linear-gradient(var(--color-ink), var(--color-ink)) no-repeat 0 0 / 0% 100% var(--plate); transition: background-size 0.45s var(--ease-wipe); }
+.btn-line { color: var(--color-ink); } .btn-line::before { background-color: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn-light { color: var(--color-ink); } .btn-light::before { background-color: #fff; }
+.btn-t { display: block; transition: transform 0.25s var(--ease-lux); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+@media (hover: hover) { .btn:not(:disabled):hover { color: #fff; } .btn:not(:disabled):hover::before { background-size: 100% 100%; } .btn:not(:disabled):hover .btn-t { transform: translateX(3px); } }
+.btn:active .btn-t { transform: scale(0.97); } .btn.done::before { background-color: #156b3a; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.9rem 1.2rem; padding-inline: 0.3rem; }
+
+/* Page change: the new page wipes in along the slant. Cards morph into the product image. */
+::view-transition-group(*) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+::view-transition-old(.page) { animation: page-out 0.5s both; }
+::view-transition-new(.page) { animation: page-in 0.55s cubic-bezier(0.7, 0, 0.2, 1) both; }
+::view-transition-image-pair(.morph) { z-index: 5; }
+@keyframes page-out { to { opacity: 0.4; } }
+@keyframes page-in { from { clip-path: polygon(116% 0, 132% 0, 116% 100%, 100% 100%); } to { clip-path: polygon(-16% 0, 132% 0, 116% 100%, -32% 100%); } }
+.hd { view-transition-name: header; } ::view-transition-group(header) { z-index: 10; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
