@@ -5,8 +5,8 @@
 export type Media = { src: string; w: number; h: number; alt: string; focus?: string; status: "placeholder" | "final" };
 
 export const media = {
-  "hero.track": { src: "/images/hero/hero-track-sprint-01.webp", w: 2156, h: 1114, alt: "Sprinter accelerating across a wet red running track", status: "placeholder" },
-  "hero.athlete": { src: "/images/hero/hero-track-sprint-cutout-01.webp", w: 2156, h: 1114, alt: "Sprinter in full stride", status: "placeholder" },
+  "hero.track": { src: "/STIGIX-Red-White-Scroll.webp", w: 1796, h: 876, alt: "Close-up of white and crimson mesh jersey fabric with a stitched seam", focus: "50% 30%", status: "final" },
+  "hero.athlete": { src: "/images/hero/hero-jersey-floating-cutout-01.webp", w: 4312, h: 2228, alt: "Floating black and crimson STIGIX jersey", status: "final" },
   "sport.cricket": { src: "/images/sports/sport-cricket-campaign-01.webp", w: 1172, h: 780, alt: "Batter in whites driving a red ball", focus: "30% 60%", status: "placeholder" },
   "sport.soccer": { src: "/images/sports/sport-soccer-campaign-01.webp", w: 631, h: 640, alt: "Soccer player controlling a ball out of the air", focus: "58% 50%", status: "placeholder" },
   "sport.baseball": { src: "/images/sports/sport-baseball-campaign-01.webp", w: 1023, h: 785, alt: "Batter in a red jersey and white pants finishing a swing", focus: "40% 60%", status: "placeholder" },
